@@ -15,11 +15,11 @@
   "author": "zhenxunawa",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhenxunawa/session-manager.git"
+    "url": "git+https://github.com/zhenxunawa/EzSession-manager.git"
   },
-  "homepage": "https://github.com/zhenxunawa/session-manager#readme",
+  "homepage": "https://github.com/zhenxunawa/EzSession-manager#readme",
   "bugs": {
-    "url": "https://github.com/zhenxunawa/session-manager/issues"
+    "url": "https://github.com/zhenxunawa/EzSession-manager/issues"
   },
   "type": "module",
   "main": "./lib/index.js",

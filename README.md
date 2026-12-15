@@ -17,7 +17,7 @@ DeepSeek Harness 会话管理插件：集中查看、筛选、批量归档、批
 
 ## 安装
 
-发布到 npm 后可直接安装（仓库地址 https://github.com/zhenxunawa/session-manager）：
+发布到 npm 后可直接安装（仓库地址 https://github.com/zhenxunawa/EzSession-manager）：
 
 ```bash
 dsh plugin add ezsession-manager
