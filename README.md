@@ -1,4 +1,4 @@
-# session-manager（会话管理）
+# dsh-session-archive-manager（会话管理）
 
 DeepSeek Harness 会话管理插件：集中查看、筛选、批量归档、批量恢复、批量删除会话，内置回收站，并支持将未归档会话归档后删除。
 
@@ -17,7 +17,13 @@ DeepSeek Harness 会话管理插件：集中查看、筛选、批量归档、批
 
 ## 安装
 
-在 DSH profile 目录中安装本包并加入 `dsh.profile.bundles`（桌面端的插件管理或以下命令均可）：
+发布到 npm 后可直接安装（仓库地址 https://github.com/zhenxunawa/session-manager）：
+
+```bash
+dsh plugin add dsh-session-archive-manager
+```
+
+本地开发时，在 DSH profile 目录中安装本包并加入 `dsh.profile.bundles`（桌面端的插件管理或以下命令均可）：
 
 ```bash
 pnpm add link:<path-to>/session-manager
@@ -27,7 +33,7 @@ pnpm add link:<path-to>/session-manager
 {
   "dsh": {
     "profile": {
-      "bundles": ["...", "session-manager"]
+      "bundles": ["...", "dsh-session-archive-manager"]
     }
   }
 }

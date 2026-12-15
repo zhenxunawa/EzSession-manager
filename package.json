@@ -1,7 +1,26 @@
 {
-  "name": "session-manager",
+  "name": "dsh-session-archive-manager",
   "version": "0.1.0",
   "description": "DeepSeek Harness 会话管理插件：批量归档、取消归档、回收站与永久删除会话。",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "session-manager",
+    "archive",
+    "trash"
+  ],
+  "author": "zhenxunawa",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhenxunawa/session-manager.git"
+  },
+  "homepage": "https://github.com/zhenxunawa/session-manager#readme",
+  "bugs": {
+    "url": "https://github.com/zhenxunawa/session-manager/issues"
+  },
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
