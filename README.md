@@ -1,32 +1,32 @@
-# ezsession-manager（会话管理）
+# ezsession-manager
 
-DeepSeek Harness 会话管理插件：集中查看、筛选、批量归档、批量恢复、批量删除会话，内置回收站，并支持将未归档会话归档后删除。
+A session management plugin for DeepSeek Harness: browse, filter, bulk archive, restore, and delete sessions, with a built-in recycle bin and an option to archive and delete active sessions.
 
-English: [README_EN.md](./README_EN.md)
+[中文 README](./README_ZH.md)
 
-## 功能
+## Features
 
-- 侧边栏固定入口「会话管理」，独立管理页面。
-- 多维筛选：归档状态（未归档 / 已归档 / 回收站）、工作区、时间范围（可切换按创建时间或更新时间，支持最近 24 小时 / 7 天 / 30 天与自定义日期）、关键词（标题 + 会话内容）。
-- 勾选或一键全选当前筛选结果；支持批量归档、批量取消归档、批量移入回收站、从回收站恢复和永久删除。
-- 操作按钮按页面显示：未归档页提供「归档所选」「归档并删除」；已归档页提供「取消归档」「删除已归档」；回收站页提供「恢复所选」「永久删除」。
-- 未归档 / 已归档页提供一次性选项「不放入回收站,直接删除」：勾选后「归档并删除」「删除已归档」会跳过回收站直接永久删除，仍需在弹窗中勾选二次确认；退出会话管理页面后该选项自动关闭，不会持久化。
-- 删除的会话（包括已归档页删除、归档并删除和 Agent 删除确认）会自动移入回收站，可在回收站中恢复或永久删除。
-- 正在运行任务的会话会自动跳过并说明原因；归档与删除前都会检查运行状态。
-- 删除前会先通过 DSH 的 Agent 生命周期卸载该会话（停止任务、关闭数据句柄并从运行中的会话列表移除），再移动或删除会话文件；不会留下重新出现在侧边栏的“僵尸会话”。
-- 移入回收站和永久删除前都会展示会话清单，并要求勾选二次确认复选框后才能执行；移入回收站时会清理工作区注册 / 归档 / 置顶引用并保留会话文件与投影缓存，永久删除仅会清理回收站中的会话数据，不影响其他附件或导出文件。
-- 提供 Agent 工具：`session_manager_list`、`session_manager_archive`、`session_manager_unarchive`、`session_manager_delete`。Agent 删除已归档会话时会在 DSH Web 界面弹出确认框，用户勾选确认后才会移入回收站（超时或取消不改动任何会话）。
-- 页面右上角提供中文 / English 切换，仅切换会话管理插件自身的界面语言并记住选择，不会修改 DeepSeek Harness 其他界面的语言。
+- A pinned **Session Manager** entry in the sidebar with a dedicated management page.
+- Multi-dimensional filtering: archive status (Active / Archived / Recycle Bin), workspace, time range (by created or updated time, with last 24 hours / 7 days / 30 days and custom dates), and keywords (titles and session content).
+- Select sessions manually or select all visible results with one click; supports bulk archive, bulk unarchive, bulk move to Recycle Bin, restore from Recycle Bin, and permanent deletion.
+- Context-aware actions: the Active tab offers **Archive selected** and **Archive and delete**; the Archived tab offers **Unarchive** and **Delete archived**; the Recycle Bin tab offers **Restore selected** and **Permanently delete**.
+- A one-time **Delete directly without using the recycle bin** option on the Active and Archived tabs: when checked, **Archive and delete** and **Delete archived** skip the Recycle Bin and permanently delete sessions. The confirmation dialog still requires ticking its second-confirmation checkbox, and the option resets automatically after leaving the Session Manager page.
+- Deleted sessions (from the Archived tab, Archive and delete, or Agent confirmation) are moved to the Recycle Bin, where they can be restored or permanently deleted.
+- Sessions with a running task are skipped automatically with an explanation; running status is checked before both archiving and deletion.
+- Before moving or deleting a session, the plugin disposes its DSH Agent lifecycle (stops the task, closes data handles, and removes it from the live session list) so deleted sessions do not reappear as "zombie sessions" in the sidebar.
+- Moving to the Recycle Bin and permanent deletion both show the affected session list and require ticking a second-confirmation checkbox. Moving to the Recycle Bin cleans workspace registry / archive / pin references while preserving session files and projection cache; permanent deletion only removes data already in the Recycle Bin and does not touch other attachments or exports.
+- Built-in Agent tools: `session_manager_list`, `session_manager_archive`, `session_manager_unarchive`, and `session_manager_delete`. When an Agent deletes an archived session, a confirmation dialog appears in the DSH Web UI and the session is moved to the Recycle Bin only after the user confirms (timeout or cancel leaves all sessions untouched).
+- Chinese / English UI switch in the Session Manager header. It only changes the plugin page and is remembered in the browser; it does not change the language of the rest of DeepSeek Harness.
 
-## 安装
+## Installation
 
-发布到 npm 后可直接安装（仓库地址 https://github.com/zhenxunawa/EzSession-manager）：
+Install directly from npm (repository: https://github.com/zhenxunawa/EzSession-manager):
 
 ```bash
 dsh plugin add ezsession-manager
 ```
 
-本地开发时，在 DSH profile 目录中安装本包并加入 `dsh.profile.bundles`（桌面端的插件管理或以下命令均可）：
+For local development, install this package in the DSH profile directory and add it to `dsh.profile.bundles` (you can also use the desktop Plugin Manager):
 
 ```bash
 pnpm add link:<path-to>/session-manager
@@ -42,10 +42,10 @@ pnpm add link:<path-to>/session-manager
 }
 ```
 
-## 开发
+## Development
 
-- `lib/index.js`：Host 端服务、Typert Remote 方法、Agent 工具。
-- `lib/client.js`：Web 客户端页面与确认弹层。
-- `cordis.patch.yml`：bundle 插入项。
+- `lib/index.js`: Host service, Typert Remote methods, and Agent tools.
+- `lib/client.js`: Web client page and confirmation overlay.
+- `cordis.patch.yml`: Bundle insertion entry.
 
-实现说明：DSH 的公开 API 目前没有“删除会话”方法。插件在移动 / 删除会话文件前，会定位并释放 `agentLoop.lifecycle(<sessionId>)` 这个 Cordis effect（即官方 `AgentHandle.dispose()` 释放的生命周期作用域），从而停止 Agent、关闭会话数据并触发 `session/disposed` / `api-session/removed`，让运行的会话列表与左侧边栏同步移除会话。之后才处理磁盘上的会话目录、投影缓存和工作区引用。
+Implementation note: DSH's public API currently has no "delete session" method. Before moving or deleting session files, the plugin locates and releases the Cordis effect `agentLoop.lifecycle(<sessionId>)` (the same lifecycle scope released by the official `AgentHandle.dispose()`), which stops the Agent, closes session data, and emits `session/disposed` / `api-session/removed` so live session lists and the left sidebar stay in sync. Only after that does the plugin process the session directory, projection cache, and workspace references on disk.
