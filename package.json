@@ -1,6 +1,6 @@
 {
   "name": "ezsession-manager",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DeepSeek Harness 会话管理插件：批量归档、取消归档、回收站与永久删除会话。",
   "keywords": [
     "deepseek",
@@ -35,7 +35,8 @@
   "files": [
     "lib",
     "cordis.patch.yml",
-    "README.md"
+    "README.md",
+    "README_EN.md"
   ],
   "dsh": {
     "bundle": {
